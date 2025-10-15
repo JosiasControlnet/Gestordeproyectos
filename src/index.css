@@ -1,0 +1,17 @@
+
+
+:root {
+    --bg: 255 255 255;
+    --text: 17 24 39;
+}
+
+[data-theme='dark'] {
+    --bg: 15 23 42;
+    --text: 241 245 249;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
