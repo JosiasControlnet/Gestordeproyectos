@@ -51,7 +51,7 @@ export default function ProtectedApp() {
 
             <Route path="/register" element={<Register />} />
 
-            {/* Cualquier otra ruta → redirige */}
+
             <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     );

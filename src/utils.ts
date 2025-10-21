@@ -1,7 +1,7 @@
 // src/utils.ts
 import { v4 as uuidv4 } from "uuid";
 
-/* ----------------------------- Helpers / Types ---------------------------- */
+
 
 export const uid = (): string => uuidv4();
 
@@ -17,12 +17,12 @@ export interface User {
     password: string;
 }
 
-/* ------------------------------- Local keys -------------------------------- */
+
 
 const USERS_KEY = "gestor:users";
 const CURRENT_USER_KEY = "gestor:currentUser";
 
-/* ----------------------------- Internal helpers ---------------------------- */
+
 
 function readUsers(): User[] {
     const raw = localStorage.getItem(USERS_KEY);
@@ -33,7 +33,7 @@ function writeUsers(users: User[]): void {
     localStorage.setItem(USERS_KEY, JSON.stringify(users));
 }
 
-/* ------------------------------- User API --------------------------------- */
+
 
 /**
  * Devuelve todos los usuarios (útil para debugging).
@@ -84,6 +84,19 @@ export function registerUser(
 
     users.push(newUser);
     writeUsers(users);
+
+    // Ensure initial app data exists for the new user so projects/tasks persist on reload
+    try {
+        const dataKey = `gestor:data:${normalizedEmail}`;
+        const existing = localStorage.getItem(dataKey);
+        if (!existing) {
+            const initial = { projects: [], theme: "light" };
+            localStorage.setItem(dataKey, JSON.stringify(initial));
+        }
+    } catch (e) {
+        // ignore storage errors
+    }
+
     return true;
 }
 

@@ -1,4 +1,3 @@
-import { getActiveUser, logoutUser } from "../utils/auth";
 import { useNavigate } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 
@@ -27,11 +26,11 @@ const Dashboard = () => {
                         onClick={handleLogout}
                         className="btn fw-semibold text-white px-4 py-2 shadow"
                         style={{
-                            background: "linear-gradient(90deg, #2563eb, #7c3aed)", // azul a violeta
+                            background: "linear-gradient(90deg, #2563eb, #7c3aed)",
                             border: "none",
                         }}
                     >
-                        🚪 Cerrar sesión
+                       pruebasssss
                     </button>
                 </div>
             </div>

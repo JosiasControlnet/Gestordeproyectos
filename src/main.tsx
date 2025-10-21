@@ -7,6 +7,16 @@ import "./index.css";
 import { initData } from "./utils/initData";
 
 
+try {
+    const savedTheme = localStorage.getItem('gestor:theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+} catch (e) {
+    // ignore (e.g., during SSR or restricted environments)
+}
+
+
 initData();
 ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>

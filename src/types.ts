@@ -22,6 +22,7 @@ export type Task = {
     timeSpentMinutes?: number
     createdAt: string
     order?: number
+    comments?: Comment[]
 }
 
 
@@ -41,4 +42,17 @@ export type Project = {
 export type AppData = {
     projects: Project[]
     theme: 'light' | 'dark'
+}
+
+export type User = {
+    name?: string;
+    email?: string | null;
+}
+
+// Añadimos el tipo Comment al final para evitar dependencias circulares
+export type Comment = {
+    id: ID
+    author: string
+    text: string
+    createdAt: string
 }
